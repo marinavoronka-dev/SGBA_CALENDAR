@@ -9,9 +9,15 @@ html { background: #ebe4d7; color: #35473d; }
 body { margin: 0 auto; max-width: 1120px; padding: clamp(.45rem, 2.5vw, 1.6rem); font: 15px/1.42 system-ui, sans-serif; }
 .preview-note { background: #f8f2e7; padding: .7rem 1rem; margin: 0 0 1px; font-size: .86rem; }
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#35473d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
 <p class="preview-note">Прототип для согласования. Дни рождения и события СГБА отмечены как демонстрационные примеры.</p>
+<button id="sgba-install" hidden style="margin:.5rem 0;padding:.7rem 1rem;border:0;border-radius:8px;background:#35473d;color:white;font:inherit">Установить календарь</button>
 <div id="sgba-calendar-preview">
   <header class="sc-brand">
     <div class="sc-logos"><img data-logo="sgba" alt="СГБА"><img data-logo="dante" alt="Società Dante Alighieri Togliatti"></div>
@@ -294,5 +300,12 @@ body { margin: 0 auto; max-width: 1120px; padding: clamp(.45rem, 2.5vw, 1.6rem);
 })();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('sgba-install').hidden=false;});
+window.addEventListener('appinstalled',()=>{document.getElementById('sgba-install').hidden=true;installPrompt=null;});
+document.getElementById('sgba-install').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;document.getElementById('sgba-install').hidden=true;}});
+</script>
 </body>
 </html>
