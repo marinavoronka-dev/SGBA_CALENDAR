@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "СГБА 2027 — Год вместе",
+  "short_name": "СГБА 2027",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ebe4d7",
+  "theme_color": "#35473d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
